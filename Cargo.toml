@@ -1,0 +1,116 @@
+[package]
+name = "oms-auth-gateway"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100.1"
+license = "MIT"
+repository = "https://github.com/Oh-My-Soup/oms-auth-gateway"
+description = "Standalone remote HTTP auth broker and multi-protocol auth gateway proxy for OMS"
+
+[features]
+default = ["broker", "gateway"]
+broker = [
+    "dep:aes-gcm",
+    "dep:base64",
+    "dep:bytes",
+    "dep:getrandom",
+    "dep:hmac",
+    "dep:http",
+    "dep:http-body",
+    "dep:http-body-util",
+    "dep:hyper",
+    "dep:hyper-util",
+    "dep:oms-confinement",
+    "dep:oms-platform-fs-safe",
+    "dep:oms-platform-user",
+    "dep:oms-provider-support",
+    "dep:serde_json",
+    "dep:sha1",
+]
+gateway = [
+    "dep:base64",
+    "dep:bytes",
+    "dep:http",
+    "dep:http-body",
+    "dep:http-body-util",
+    "dep:hyper",
+    "dep:hyper-util",
+    "dep:serde_json",
+]
+
+[dependencies]
+aes-gcm = { version = "0.10", optional = true }
+async-trait = "0.1"
+base64 = { version = "0.22", optional = true }
+bytes = { version = "1", optional = true }
+getrandom = { version = "0.4", optional = true }
+hex = "0.4"
+hmac = { version = "0.12", optional = true }
+http = { version = "1", optional = true }
+http-body = { version = "1", optional = true }
+http-body-util = { version = "0.1", optional = true }
+hyper = { version = "1", features = ["http1", "server"], optional = true }
+hyper-util = { version = "0.1", features = ["http1", "server", "tokio"], optional = true }
+oms-confinement = { path = "../oms-platform/crates/oms-confinement", optional = true }
+oms-contracts = { path = "../oms-contracts/crates/oms-contracts" }
+oms-platform-fs-safe = { path = "../oms-platform/crates/oms-platform-fs-safe", optional = true }
+oms-platform-user = { path = "../oms-platform/crates/oms-platform-user", optional = true }
+oms-provider-support = { path = "../oms-contracts/crates/oms-provider-support", optional = true }
+oms-redaction-kernel = { path = "../oms-engine/crates/oms-redaction-kernel" }
+oms-sdk = { path = "../oms-contracts/crates/oms-sdk" }
+oms-security-runtime = { path = "../oms-engine/crates/oms-security-runtime" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+sha1 = { version = "0.10", optional = true }
+sha2 = "0.10"
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+url = "2"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = [
+    "io-util",
+    "macros",
+    "net",
+    "rt",
+    "rt-multi-thread",
+    "sync",
+    "test-util",
+    "time",
+] }
+
+[lints.rust]
+unreachable_pub = "warn"
+unsafe_code = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_must_use = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+expect_used = "warn"
+indexing_slicing = "warn"
+let_underscore_must_use = "warn"
+min_ident_chars = "warn"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+mod_module_files = "warn"
+must_use_candidate = "allow"
+panic = "warn"
+pedantic = { level = "warn", priority = -1 }
+print_stderr = "warn"
+print_stdout = "warn"
+renamed_function_params = "warn"
+return_self_not_must_use = "allow"
+same_name_method = "warn"
+string_slice = "warn"
+todo = "warn"
+too_many_lines = "allow"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+unwrap_used = "warn"

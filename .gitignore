@@ -1,0 +1,12 @@
+/target
+Cargo.lock
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.secret
+*.key
+*.pem
+*.swp
+*.swo
+.DS_Store
